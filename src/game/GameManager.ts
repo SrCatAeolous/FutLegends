@@ -1,8 +1,8 @@
 import Phaser from 'phaser';
-import { MatchScene } from './scenes/MatchScene';
-import { FIELD } from './config';
 import { Legend } from '../data/legends';
-import { Difficulty } from '../ui/screens';
+import { FIELD } from './config';
+import { MatchScene } from './scenes/MatchScene';
+import type { Difficulty } from '../ui/screens';
 
 let game: Phaser.Game | null = null;
 
@@ -14,6 +14,8 @@ export function startGame(players: Legend[], difficulty: Difficulty): void {
     game.destroy(true);
     game = null;
   }
+
+  container.innerHTML = '';
 
   const config: Phaser.Types.Core.GameConfig = {
     type: Phaser.AUTO,
@@ -33,9 +35,6 @@ export function startGame(players: Legend[], difficulty: Difficulty): void {
       },
     },
     scene: [MatchScene],
-    input: {
-      activePointers: 3,
-    },
   };
 
   game = new Phaser.Game(config);

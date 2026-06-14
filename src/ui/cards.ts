@@ -1,47 +1,52 @@
-import { Legend } from '../data/legends';
+import { Legend, TIER_COLORS } from '../data/legends';
 
-const PLAYER_EMOJIS: Record<string, string> = {
-  messi: '\u26BD',
-  cristiano: '\u26BD',
-  maradona: '\u26BD',
-  pele: '\u26BD',
-  yashin: '\uD83E\uDDE4',
-  zidane: '\u26BD',
-  ronaldinho: '\u26BD',
-  beckenbauer: '\uD83D\uDEE1\uFE0F',
-  ronaldo9: '\u26BD',
-  cruyff: '\u26BD',
-  maldini: '\uD83D\uDEE1\uFE0F',
-  buffon: '\uD83E\uDDE4',
+const POSITION_EMOJI: Record<string, string> = {
+  GK: '\uD83E\uDDE4',
+  CB: '\uD83D\uDEE1\uFE0F',
+  LB: '\uD83D\uDEE1\uFE0F',
+  RB: '\uD83D\uDEE1\uFE0F',
+  CM: '\u26BD',
+  CAM: '\u26BD',
+  LW: '\u26BD',
+  RW: '\u26BD',
+  CF: '\u26BD',
+  ST: '\u26BD',
 };
 
-export function createLegendCard(legend: Legend, onClick: () => void): HTMLElement {
+export function createLegendCard(legend: Legend, onClick?: () => void, size: 'normal' | 'small' | 'large' = 'normal'): HTMLElement {
   const card = document.createElement('div');
-  card.className = 'legend-card';
+  card.className = `legend-card card-${size} tier-${legend.tier}`;
   card.dataset.id = legend.id;
 
-  const emoji = PLAYER_EMOJIS[legend.id] || '\u26BD';
+  const colors = TIER_COLORS[legend.tier];
+  const emoji = POSITION_EMOJI[legend.position] || '\u26BD';
+  const stars = '\u2B50'.repeat(Math.min(legend.skillMoves, 5));
 
   card.innerHTML = `
-    <div class="card-inner">
-      <span class="card-tier-badge">${legend.tier}</span>
-      <div class="card-rating">${legend.rating}</div>
+    <div class="card-inner" style="background:linear-gradient(165deg, ${colors.bg}, #0A0A0F);border:2px solid ${colors.primary}">
+      <span class="card-tier-badge" style="background:${colors.dark}40;color:${colors.primary}">${legend.tier}</span>
+      <div class="card-rating" style="color:${colors.primary}">${legend.rating}</div>
       <div class="card-position">${legend.position}</div>
-      <div class="card-avatar">${emoji}</div>
+      <div class="card-avatar" style="background:linear-gradient(135deg, ${colors.dark}, ${colors.primary})">${emoji}</div>
       <div class="card-name">${legend.shortName}</div>
       <div class="card-nationality">${legend.nationality}</div>
+      <div class="card-skills">${stars}</div>
       <div class="card-stats">
-        <div class="card-stat"><span class="stat-value">${legend.stats.pac}</span><span class="stat-label">PAC</span></div>
-        <div class="card-stat"><span class="stat-value">${legend.stats.sho}</span><span class="stat-label">SHO</span></div>
-        <div class="card-stat"><span class="stat-value">${legend.stats.pas}</span><span class="stat-label">PAS</span></div>
-        <div class="card-stat"><span class="stat-value">${legend.stats.dri}</span><span class="stat-label">DRI</span></div>
-        <div class="card-stat"><span class="stat-value">${legend.stats.def}</span><span class="stat-label">DEF</span></div>
-        <div class="card-stat"><span class="stat-value">${legend.stats.phy}</span><span class="stat-label">PHY</span></div>
+        <div class="card-stat"><span class="stat-value" style="color:${colors.primary}">${legend.stats.pac}</span><span class="stat-label">PAC</span></div>
+        <div class="card-stat"><span class="stat-value" style="color:${colors.primary}">${legend.stats.sho}</span><span class="stat-label">SHO</span></div>
+        <div class="card-stat"><span class="stat-value" style="color:${colors.primary}">${legend.stats.pas}</span><span class="stat-label">PAS</span></div>
+        <div class="card-stat"><span class="stat-value" style="color:${colors.primary}">${legend.stats.dri}</span><span class="stat-label">DRI</span></div>
+        <div class="card-stat"><span class="stat-value" style="color:${colors.primary}">${legend.stats.def}</span><span class="stat-label">DEF</span></div>
+        <div class="card-stat"><span class="stat-value" style="color:${colors.primary}">${legend.stats.phy}</span><span class="stat-label">PHY</span></div>
       </div>
     </div>
   `;
 
-  card.addEventListener('click', onClick);
+  if (onClick) {
+    card.addEventListener('click', onClick);
+    card.style.cursor = 'pointer';
+  }
+
   return card;
 }
 
