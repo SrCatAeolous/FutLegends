@@ -1,0 +1,24 @@
+{
+  "name": "futlegends",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["football", "game", "legends", "phaser"],
+  "author": "SrCatAeolous",
+  "license": "ISC",
+  "description": "Fut Legends - Web football game with legendary players, Haxball style",
+  "dependencies": {
+    "phaser": "^4.1.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3"
+  }
+}
